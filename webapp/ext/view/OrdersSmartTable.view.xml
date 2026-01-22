@@ -1,0 +1,28 @@
+<mvc:View
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	xmlns:smartTable="sap.ui.comp.smarttable"
+	controllerName="northwindordersapp.ext.controller.OrdersSmartTableController">
+	<Page id="idLoadingOrdersPage" title="Orders">
+		<subHeader>
+			<Bar id="idSmartTableBar">
+				<contentLeft>
+					<Text id="idLoadingOrdersCountText" text="Loading orders..." />
+				</contentLeft>
+			</Bar>
+		</subHeader>
+		<content>
+			<VBox id="idOrdersVBox" class="sapUiMediumMargin">
+				<smartTable:SmartTable
+					id="idOrdersSmartTable"
+					entitySet="Orders"
+					enableAutoBinding="true"
+					showRowCount="true"
+					enableExport="true"
+					initiallyVisibleFields="OrderID,OrderDate,CustomerID,EmployeeID,Freight,ShipCity,ShipCountry"
+					class="sapUiResponsiveMargin">
+				</smartTable:SmartTable>
+			</VBox>
+		</content>
+	</Page>
+</mvc:View>

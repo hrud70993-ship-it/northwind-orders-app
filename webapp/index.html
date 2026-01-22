@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Northwind Sales Orders</title>
+    <link rel="stylesheet" href="css/chatbot.css" />
+    <style>
+      html,
+      body,
+      body > div,
+      #container,
+      #container-uiarea {
+        height: 100%;
+      }
+    </style>
+    <script
+      id="sap-ui-bootstrap"
+      src="resources/sap-ui-core.js"
+      data-sap-ui-theme="sap_horizon"
+      data-sap-ui-resource-roots='{
+            "northwindordersapp": "./"
+        }'
+      data-sap-ui-on-init="module:sap/ui/core/ComponentSupport"
+      data-sap-ui-compat-version="edge"
+      data-sap-ui-async="true"
+      data-sap-ui-frame-options="trusted"
+    ></script>
+  </head>
+  <body class="sapUiBody sapUiSizeCompact" id="content">
+    <script>
+      // Initialize chatbot button after page loads
+      window.addEventListener("load", function () {
+        setTimeout(function () {
+          var chatButtonContainer = document.createElement("div");
+          chatButtonContainer.id = "chatbotButtonContainer";
+          chatButtonContainer.style.cssText =
+            "position:fixed;bottom:30px;right:30px;z-index:9999;";
+
+          var chatButton = document.createElement("button");
+          chatButton.id = "floatingChatButton";
+          chatButton.textContent = "💬 AI";
+          chatButton.style.cssText =
+            "position:fixed;bottom:20px;right:20px;z-index:9999;width:60px;height:60px;border-radius:50%;background-color:#0066cc;color:white;border:none;font-weight:bold;font-size:20px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.3);";
+
+          chatButton.onmouseover = function () {
+            this.style.boxShadow = "0 6px 16px rgba(0,0,0,0.4)";
+            this.style.transform = "scale(1.05)";
+          };
+
+          chatButton.onmouseout = function () {
+            this.style.boxShadow = "0 4px 12px rgba(0,0,0,0.3)";
+            this.style.transform = "scale(1)";
+          };
+
+          chatButton.onclick = function () {
+            // Trigger chatbot dialog
+            if (window.northwindApp && window.northwindApp.openChatbot) {
+              window.northwindApp.openChatbot();
+            }
+          };
+
+          document.body.appendChild(chatButton);
+        }, 2000);
+      });
+    </script>
+    <div
+      data-sap-ui-component
+      data-name="northwindordersapp"
+      data-id="container"
+      data-settings='{"id" : "northwindordersapp"}'
+      data-handle-validation="true"
+    ></div>
+  </body>
+</html>

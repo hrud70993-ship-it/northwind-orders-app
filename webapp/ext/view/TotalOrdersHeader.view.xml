@@ -1,0 +1,17 @@
+<mvc:View
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	controllerName="northwindordersapp.ext.controller.ListReportExt">
+	<VBox id="idTotalOrdersVBox" class="sapUiMediumMargin">
+		<HBox id="idTotalOrdersHBox" alignItems="Center" justifyContent="SpaceBetween">
+			<VBox id="idTotalOrdersContainerVBox">
+				<Text id="idTotalOrdersLabelText"
+					text="Total Orders"
+					class="sapUiLargeMarginBottom northwindTotalOrdersLabel" />
+				<Text id="idTotalOrdersValueText"
+					text="{totalOrdersModel>/totalOrders}"
+					class="sapUiLargeMarginBottom northwindTotalOrdersValue" />
+			</VBox>
+		</HBox>
+	</VBox>
+</mvc:View>

@@ -1,0 +1,17 @@
+<mvc:View
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	xmlns:smartTable="sap.ui.comp.smarttable">
+	<VBox id="idOrdersListVBox" class="sapUiMediumMargin">
+		<Text id="idTitleOrdersText" text="{ordersModel>/title}" class="sapUiLargeMarginBottom sapUiBold" />
+		
+		<smartTable:SmartTable
+			id="idOrdersListSmartTable"
+			entitySet="Orders"
+			enableAutoBinding="true"
+			showRowCount="true"
+			initiallyVisibleFields="OrderID,OrderDate,CustomerID,EmployeeID,Freight,ShipCity"
+			tableType="ResponsiveTable">
+		</smartTable:SmartTable>
+	</VBox>
+</mvc:View>

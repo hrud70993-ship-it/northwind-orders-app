@@ -1,0 +1,351 @@
+<edmx:Edmx xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Version="4.0">
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI" />
+    </edmx:Reference>
+    <edmx:Reference Uri="/northwind/northwind.svc/$metadata">
+        <edmx:Include Namespace="NorthwindModel" />
+        <edmx:Include Namespace="ODataWebV3.Northwind.Model" />
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema xmlns="http://docs.oasis-open.org/odata/ns/edm" Namespace="local">
+            <!-- Annotations for Orders Entity -->
+            <Annotations Target="NorthwindModel.Order">
+                <!-- ObjectPage Facets with 3 Sections -->
+                <Annotation Term="UI.Facets">
+                    <Collection>
+                        <!-- Customer Information Section -->
+                        <Record Type="UI.ReferenceFacet">
+                            <PropertyValue Property="ID" String="CustomerSection" />
+                            <PropertyValue Property="Label" String="{@i18n>customerInformation}" />
+                            <PropertyValue Property="Target" AnnotationPath="Customer/@UI.FieldGroup#CustomerGroup" />
+                        </Record>
+                        <!-- Employee Information Section -->
+                        <Record Type="UI.ReferenceFacet">
+                            <PropertyValue Property="ID" String="EmployeeSection" />
+                            <PropertyValue Property="Label" String="{@i18n>employeeInformation}" />
+                            <PropertyValue Property="Target" AnnotationPath="Employee/@UI.FieldGroup#EmployeeGroup" />
+                        </Record>
+                        <!-- Order Details Section with SmartTable -->
+                        <Record Type="UI.ReferenceFacet">
+                            <PropertyValue Property="ID" String="OrderDetailsSection" />
+                            <PropertyValue Property="Label" String="{@i18n>orderDetailsInformation}" />
+                            <PropertyValue Property="Target" AnnotationPath="Order_Details/@UI.LineItem" />
+                        </Record>
+                    </Collection>
+                </Annotation>
+
+                <!-- Object Header Facets -->
+                <Annotation Term="UI.HeaderFacets">
+                    <Collection>
+                        <Record Type="UI.ReferenceFacet">
+                            <PropertyValue Property="ID" String="OrderHeaderGroup" />
+                            <PropertyValue Property="Label" String="{@i18n>orderHeaderInformation}" />
+                            <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#OrderHeaderGroup" />
+                        </Record>
+                    </Collection>
+                </Annotation>
+
+                <!-- Header FieldGroup with selected fields -->
+                <Annotation Term="UI.FieldGroup" Qualifier="OrderHeaderGroup">
+                    <Record Type="UI.FieldGroupType">
+                        <PropertyValue Property="Data">
+                            <Collection>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="OrderID" />
+                                    <PropertyValue Property="Label" String="{@i18n>orderID}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="CustomerID" />
+                                    <PropertyValue Property="Label" String="{@i18n>customerID}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="OrderDate" />
+                                    <PropertyValue Property="Label" String="{@i18n>orderDate}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="RequiredDate" />
+                                    <PropertyValue Property="Label" String="{@i18n>requiredDate}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="ShippedDate" />
+                                    <PropertyValue Property="Label" String="{@i18n>shippedDate}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="ShipName" />
+                                    <PropertyValue Property="Label" String="{@i18n>shipName}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="ShipCity" />
+                                    <PropertyValue Property="Label" String="{@i18n>shipCity}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="ShipAddress" />
+                                    <PropertyValue Property="Label" String="{@i18n>shipAddress}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="ShipCountry" />
+                                    <PropertyValue Property="Label" String="{@i18n>shipCountry}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="ShipPostalCode" />
+                                    <PropertyValue Property="Label" String="{@i18n>shipPostalCode}" />
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+
+                <!-- Main Order Fields -->
+                <Annotation Term="UI.FieldGroup" Qualifier="OrderDetailsGroup">
+                    <Record Type="UI.FieldGroupType">
+                        <PropertyValue Property="Data">
+                            <Collection>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="OrderID" />
+                                    <PropertyValue Property="Label" String="{@i18n>orderID}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="OrderDate" />
+                                    <PropertyValue Property="Label" String="{@i18n>orderDate}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="RequiredDate" />
+                                    <PropertyValue Property="Label" String="{@i18n>requiredDate}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="ShippedDate" />
+                                    <PropertyValue Property="Label" String="{@i18n>shippedDate}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="Freight" />
+                                    <PropertyValue Property="Label" String="{@i18n>freight}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="ShipName" />
+                                    <PropertyValue Property="Label" String="{@i18n>shipName}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="ShipAddress" />
+                                    <PropertyValue Property="Label" String="{@i18n>shipAddress}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="ShipCity" />
+                                    <PropertyValue Property="Label" String="{@i18n>shipCity}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="ShipRegion" />
+                                    <PropertyValue Property="Label" String="{@i18n>shipRegion}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="ShipPostalCode" />
+                                    <PropertyValue Property="Label" String="{@i18n>shipPostalCode}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="ShipCountry" />
+                                    <PropertyValue Property="Label" String="{@i18n>shipCountry}" />
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+
+                <!-- SmartFilterBar Fields -->
+                <Annotation Term="UI.SelectionFields">
+                    <Collection>
+                        <PropertyPath>OrderID</PropertyPath>
+                        <PropertyPath>OrderDate</PropertyPath>
+                        <PropertyPath>CustomerID</PropertyPath>
+                        <PropertyPath>ShipCountry</PropertyPath>
+                        <PropertyPath>EmployeeID</PropertyPath>
+                    </Collection>
+                </Annotation>
+
+                <!-- List Report Annotations -->
+                <Annotation Term="UI.LineItem">
+                    <Collection>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="OrderID" />
+                            <PropertyValue Property="Label" String="{@i18n>orderID}" />
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="OrderDate" />
+                            <PropertyValue Property="Label" String="{@i18n>orderDate}" />
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="Customer/CompanyName" />
+                            <PropertyValue Property="Label" String="{@i18n>customer}" />
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="Employee/FirstName" />
+                            <PropertyValue Property="Label" String="{@i18n>employee}" />
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="Freight" />
+                            <PropertyValue Property="Label" String="{@i18n>freight}" />
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="ShipCity" />
+                            <PropertyValue Property="Label" String="{@i18n>shipCity}" />
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="ShipCountry" />
+                            <PropertyValue Property="Label" String="{@i18n>shipCountry}" />
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+
+            <!-- Annotations for Customer Entity (for Customer Information Section) -->
+            <Annotations Target="NorthwindModel.Customer">
+                <Annotation Term="UI.FieldGroup" Qualifier="CustomerGroup">
+                    <Record Type="UI.FieldGroupType">
+                        <PropertyValue Property="Data">
+                            <Collection>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="CustomerID" />
+                                    <PropertyValue Property="Label" String="{@i18n>customerID}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="CompanyName" />
+                                    <PropertyValue Property="Label" String="{@i18n>companyName}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="ContactName" />
+                                    <PropertyValue Property="Label" String="{@i18n>contactName}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="ContactTitle" />
+                                    <PropertyValue Property="Label" String="{@i18n>contactTitle}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="Address" />
+                                    <PropertyValue Property="Label" String="{@i18n>address}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="City" />
+                                    <PropertyValue Property="Label" String="{@i18n>city}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="Region" />
+                                    <PropertyValue Property="Label" String="{@i18n>region}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="PostalCode" />
+                                    <PropertyValue Property="Label" String="{@i18n>postalCode}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="Country" />
+                                    <PropertyValue Property="Label" String="{@i18n>country}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="Phone" />
+                                    <PropertyValue Property="Label" String="{@i18n>phone}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="Fax" />
+                                    <PropertyValue Property="Label" String="{@i18n>fax}" />
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+
+            <!-- Annotations for Employee Entity (for Employee Information Section) -->
+            <Annotations Target="NorthwindModel.Employee">
+                <Annotation Term="UI.FieldGroup" Qualifier="EmployeeGroup">
+                    <Record Type="UI.FieldGroupType">
+                        <PropertyValue Property="Data">
+                            <Collection>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="EmployeeID" />
+                                    <PropertyValue Property="Label" String="{@i18n>employeeID}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="FirstName" />
+                                    <PropertyValue Property="Label" String="{@i18n>firstName}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="LastName" />
+                                    <PropertyValue Property="Label" String="{@i18n>lastName}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="Title" />
+                                    <PropertyValue Property="Label" String="{@i18n>title}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="TitleOfCourtesy" />
+                                    <PropertyValue Property="Label" String="{@i18n>titleOfCourtesy}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="BirthDate" />
+                                    <PropertyValue Property="Label" String="{@i18n>birthDate}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="HireDate" />
+                                    <PropertyValue Property="Label" String="{@i18n>hireDate}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="Address" />
+                                    <PropertyValue Property="Label" String="{@i18n>address}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="City" />
+                                    <PropertyValue Property="Label" String="{@i18n>city}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="Region" />
+                                    <PropertyValue Property="Label" String="{@i18n>region}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="PostalCode" />
+                                    <PropertyValue Property="Label" String="{@i18n>postalCode}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="Country" />
+                                    <PropertyValue Property="Label" String="{@i18n>country}" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="HomePhone" />
+                                    <PropertyValue Property="Label" String="{@i18n>homePhone}" />
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+
+            <!-- Annotations for Order_Details Entity (SmartTable) -->
+            <Annotations Target="NorthwindModel.Order_Detail">
+                <Annotation Term="UI.LineItem">
+                    <Collection>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="OrderID" />
+                            <PropertyValue Property="Label" String="{@i18n>orderID}" />
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="ProductID" />
+                            <PropertyValue Property="Label" String="{@i18n>productID}" />
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="Product/ProductName" />
+                            <PropertyValue Property="Label" String="{@i18n>productName}" />
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="Quantity" />
+                            <PropertyValue Property="Label" String="{@i18n>quantity}" />
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="UnitPrice" />
+                            <PropertyValue Property="Label" String="{@i18n>unitPrice}" />
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="Discount" />
+                            <PropertyValue Property="Label" String="{@i18n>discount}" />
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
